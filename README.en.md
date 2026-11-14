@@ -18,7 +18,7 @@ An educational lab, working and tested (74 tests).
 - **Persistence/queries** (`consulta.py`): SQLite load, `consumo_por_dia`, `consumo_por_andar`, `leituras_periodo`.
 - **Tariffs** (`custo.py`): `Tarifa` per band (`banda`), `custo_periodo`, `demanda_kw` and `fator_de_carga` (15-minute interval).
 - **Baseline** (`linha_base.py`): `PontoLinhaBase`/`LinhaBase` (expected × observed).
-- **Deviations** (`desvio.py`): `detectar_desvios` with a threshold (`excede_limiar`) — flags periods off the baseline.
+- **Deviations** (`desvio.py`): `detectar_desvios` with a threshold (`excede_limiar`), flags periods off the baseline.
 - **Reports** (`relatorio.py`): `gerar_html` (template), `exportar_html`, `resumo_em_texto`.
 - **API/summary** (`api.py`): `montar_resumo` + `resumo_json`.
 - **Server** (`servidor.py`): `criar_servidor`/`iniciar_em_thread` to serve the report.
@@ -49,7 +49,7 @@ flowchart LR
 
 ## Repository layout
 
-```
+```text
 energy-dashboard-predial/
 ├── pyproject.toml · BRIEF.md
 ├── src/energydash/
@@ -85,9 +85,9 @@ PYTHONPATH=src python -m pytest tests/
 
 ## Technical decisions and trade-offs
 
-- **SQLite via stdlib**: zero external services; analysis derivable with simple SQL.
-- **Demand over a fixed interval (15 min)**: standard building metering; typical load-factor calc.
-- **Baseline + deviations**: efficiency translated to expected × observed.
+- SQLite via stdlib: zero external services; analysis derivable with simple SQL.
+- Demand over a fixed interval (15 min): standard building metering; typical load-factor calc.
+- Baseline + deviations: efficiency translated to expected × observed.
 
 ## Known limitations and roadmap
 
@@ -100,4 +100,4 @@ An individual project by Kelvin Oliveira, built with orchestrated AI agents and 
 
 ## License and author
 
-MIT — Copyright (c) 2026 Kelvin Rebelo de Oliveira. Author: [Kelvin Oliveira](https://github.com/KelvinOliveiraCode) · [Portfolio](https://kelvinoliveiracode.github.io/portfolio/)
+MIT. Copyright (c) 2026 Kelvin Rebelo de Oliveira. Author: [Kelvin Oliveira](https://github.com/KelvinOliveiraCode) · [Portfolio](https://kelvinoliveiracode.github.io/portfolio/)

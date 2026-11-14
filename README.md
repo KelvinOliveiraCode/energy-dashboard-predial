@@ -18,7 +18,7 @@ Laboratório educacional funcional e testado (74 testes).
 - **Persistência/consultas** (`consulta.py`): carga em SQLite, `consumo_por_dia`, `consumo_por_andar`, `leituras_periodo`.
 - **Tarifas** (`custo.py`): `Tarifa` por bandas (`banda`), `custo_periodo`, `demanda_kw` e `fator_de_carga` (intervalo de 15 min).
 - **Linha-base** (`linha_base.py`): `PontoLinhaBase`/`LinhaBase` (esperado × observado).
-- **Desvios** (`desvio.py`): `detectar_desvios` com limiar (`excede_limiar`) — aponta períodos fora da linha-base.
+- **Desvios** (`desvio.py`): `detectar_desvios` com limiar (`excede_limiar`), aponta períodos fora da linha-base.
 - **Relatórios** (`relatorio.py`): `gerar_html` (template), `exportar_html`, `resumo_em_texto`.
 - **API/resumo** (`api.py`): `montar_resumo` + `resumo_json`.
 - **Servidor** (`servidor.py`): `criar_servidor`/`iniciar_em_thread` para servir o relatório.
@@ -49,7 +49,7 @@ flowchart LR
 
 ## Estrutura do repositório
 
-```
+```text
 energy-dashboard-predial/
 ├── pyproject.toml · BRIEF.md
 ├── src/energydash/
@@ -85,9 +85,9 @@ PYTHONPATH=src python -m pytest tests/
 
 ## Decisões técnicas e trade-offs
 
-- **SQLite via stdlib**: zero serviços externos; análise dedutível por SQL simples.
-- **Demanda por intervalo fixo (15 min)**: padrão da medição predial; fator de carga típico.
-- **Linha-base + desvios**: eficiência transladada a expectativa × observado.
+- SQLite via stdlib: zero serviços externos; análise dedutível por SQL simples.
+- Demanda por intervalo fixo (15 min): padrão da medição predial; fator de carga típico.
+- Linha-base + desvios: eficiência transladada a expectativa × observado.
 
 ## Limitações conhecidas e roadmap
 
@@ -100,4 +100,4 @@ Projeto individual de Kelvin Oliveira, construído com agentes de IA orquestrado
 
 ## Licença e autor
 
-MIT — Copyright (c) 2026 Kelvin Rebelo de Oliveira. Autor: [Kelvin Oliveira](https://github.com/KelvinOliveiraCode) · [Portfólio](https://kelvinoliveiracode.github.io/portfolio/)
+MIT. Copyright (c) 2026 Kelvin Rebelo de Oliveira. Autor: [Kelvin Oliveira](https://github.com/KelvinOliveiraCode) · [Portfólio](https://kelvinoliveiracode.github.io/portfolio/)
